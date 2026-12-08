@@ -130,7 +130,6 @@ export default class OauthFacade {
       if (error instanceof AppAuthError) {
         if (error.extras instanceof TokenError) {
           // The server returned a well-formed OAuth2 error
-          // biome-ignore lint/style/useErrorCause: cause is passed via the 4th argument (ErrorOptions)
           throw new TokenFailureError(
             error.extras.error,
             error.extras.errorDescription,
